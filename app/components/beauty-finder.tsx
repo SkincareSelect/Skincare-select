@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { ProductPrice } from "@/app/components/product-price";
 import { ProductThumb } from "@/app/components/product-thumb";
-import { recommendBeautyProducts, type BeautyRecommendation } from "@/app/lib/beauty-recommendations";
+import { getBeautyProductGuidance, recommendBeautyProducts, type BeautyRecommendation } from "@/app/lib/beauty-recommendations";
 import { fetchProductsFromSupabase } from "@/app/lib/supabase/data-client";
 import type { Product } from "@/app/lib/types";
 
@@ -15,9 +15,25 @@ const exampleDescriptions = [
   "I am looking for a warm vanilla perfume",
 ];
 
+const skinTypes = ["Not specified", "Dry", "Oily", "Combination", "Normal", "Sensitive"];
+const beautyGoals = [
+  "Not specified",
+  "Hydration and dryness",
+  "Oiliness and shine",
+  "Blemishes and pores",
+  "Uneven tone and dark spots",
+  "Sensitive-feeling skin",
+  "Sun protection",
+  "Hair and scalp",
+  "Fragrance",
+  "Body care",
+];
+
 export function BeautyFinder() {
   const [products, setProducts] = useState<Product[]>([]);
   const [description, setDescription] = useState("");
+  const [skinType, setSkinType] = useState("Not specified");
+  const [beautyGoal, setBeautyGoal] = useState("Not specified");
   const [recommendations, setRecommendations] = useState<BeautyRecommendation[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [catalogueError, setCatalogueError] = useState<string | null>(null);
@@ -48,9 +64,13 @@ export function BeautyFinder() {
 
   const findProducts = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const query = description.trim();
+    const query = [
+      skinType === "Not specified" ? "" : skinType,
+      beautyGoal === "Not specified" ? "" : beautyGoal,
+      description.trim(),
+    ].filter(Boolean).join(" ");
     if (!query) {
-      setValidationMessage("Describe what you are looking for so we can match products for you.");
+      setValidationMessage("Choose a skin type or goal, or describe what you are looking for.");
       setRecommendations(null);
       return;
     }
@@ -68,12 +88,42 @@ export function BeautyFinder() {
         </div>
         <h1 className="mt-4 text-3xl font-semibold text-slate-900 sm:text-4xl">AI Beauty Finder</h1>
         <p className="mt-3 max-w-2xl leading-7 text-slate-600">
-          Tell us what you need, what you like, or what you want help with. We’ll match your description to available products in our catalogue.
+          Choose a skin type or goal and describe what you need. We match your answers to in-stock catalogue products and show general use guidance and precautions. This tool does not diagnose skin conditions or prescribe treatment.
         </p>
 
         <form onSubmit={findProducts} className="mt-7 space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label htmlFor="beauty-skin-type" className="block text-sm font-medium text-slate-700">
+              Skin type
+              <select
+                id="beauty-skin-type"
+                value={skinType}
+                onChange={(event) => {
+                  setSkinType(event.target.value);
+                  setRecommendations(null);
+                }}
+                className="mt-2 w-full rounded-xl border border-[#eadfce] bg-white px-4 py-3 outline-none focus:border-[#8d6e63]"
+              >
+                {skinTypes.map((option) => <option key={option}>{option}</option>)}
+              </select>
+            </label>
+            <label htmlFor="beauty-goal" className="block text-sm font-medium text-slate-700">
+              Main goal
+              <select
+                id="beauty-goal"
+                value={beautyGoal}
+                onChange={(event) => {
+                  setBeautyGoal(event.target.value);
+                  setRecommendations(null);
+                }}
+                className="mt-2 w-full rounded-xl border border-[#eadfce] bg-white px-4 py-3 outline-none focus:border-[#8d6e63]"
+              >
+                {beautyGoals.map((option) => <option key={option}>{option}</option>)}
+              </select>
+            </label>
+          </div>
           <label htmlFor="beauty-description" className="block text-sm font-medium text-slate-700">
-            What are you looking for?
+            Anything else you want us to know? <span className="font-normal text-slate-500">(optional)</span>
           </label>
           <textarea
             id="beauty-description"
@@ -81,6 +131,7 @@ export function BeautyFinder() {
             onChange={(event) => {
               setDescription(event.target.value);
               setValidationMessage("");
+              setRecommendations(null);
             }}
             maxLength={500}
             rows={4}
@@ -136,39 +187,67 @@ export function BeautyFinder() {
             </h2>
             <p className="mt-2 text-sm text-slate-600">
               {recommendations.length > 0
-                ? "Recommendations are matched against product names, details, benefits, and catalogue tags."
+                ? "Matches are based on your selected skin type, goal, and the product catalogue."
                 : "Try describing a concern, product type, ingredient, scent, or benefit in a different way."}
             </p>
           </div>
 
           {recommendations.length > 0 ? (
             <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {recommendations.map(({ product, reasons }) => (
-                <article key={product.id} className="overflow-hidden rounded-[1.75rem] border border-[#eadfce] bg-white p-5 shadow-sm">
-                  <div className="flex h-40 items-center justify-center overflow-hidden rounded-2xl bg-[#fbf7f2]">
-                    <ProductThumb product={product} className="h-full w-full" emojiClassName="text-5xl" />
-                  </div>
-                  <p className="mt-4 text-xs font-medium uppercase tracking-wide text-[#8d6e63]">{product.category}</p>
-                  <h3 className="mt-1 text-lg font-semibold text-slate-900">{product.name}</h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{product.shortDescription || product.description}</p>
-                  {reasons.length > 0 ? (
-                    <p className="mt-3 rounded-xl bg-[#fbf7f2] px-3 py-2 text-xs text-slate-700">
-                      Matched: {reasons.join(", ")}
-                    </p>
-                  ) : null}
-                  <div className="mt-4 flex items-center justify-between gap-3">
-                    <ProductPrice product={product} className="font-semibold text-slate-900" showSavings />
-                    <Link
-                      href={`/shop/${product.slug}`}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#eadfce] px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-[#fbf7f2]"
-                    >
-                      View product <ArrowRight size={14} aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
+              {recommendations.map(({ product, reasons }) => {
+                const guidance = getBeautyProductGuidance(product, skinType);
+                return (
+                  <article key={product.id} className="overflow-hidden rounded-[1.75rem] border border-[#eadfce] bg-white p-5 shadow-sm">
+                    <div className="flex h-40 items-center justify-center overflow-hidden rounded-2xl bg-[#fbf7f2]">
+                      <ProductThumb product={product} className="h-full w-full" emojiClassName="text-5xl" />
+                    </div>
+                    <p className="mt-4 text-xs font-medium uppercase tracking-wide text-[#8d6e63]">{product.category}</p>
+                    <h3 className="mt-1 text-lg font-semibold text-slate-900">{product.name}</h3>
+                    <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{product.shortDescription || product.description}</p>
+                    {reasons.length > 0 ? (
+                      <p className="mt-3 rounded-xl bg-[#fbf7f2] px-3 py-2 text-xs text-slate-700">
+                        Matched: {reasons.join(", ")}
+                      </p>
+                    ) : null}
+                    <div className="mt-4 space-y-3 rounded-xl bg-[#fbf7f2] p-4 text-sm">
+                      <div>
+                        <p className="font-semibold text-slate-800">Suggested use frequency</p>
+                        <p className="mt-1 leading-6 text-slate-700">{guidance.frequency}</p>
+                      </div>
+                      {guidance.directions ? (
+                        <div>
+                          <p className="font-semibold text-slate-800">Catalogue directions</p>
+                          <p className="mt-1 leading-6 text-slate-700">{guidance.directions}</p>
+                        </div>
+                      ) : null}
+                      <div>
+                        <p className="font-semibold text-slate-800">Precautions</p>
+                        <ul className="mt-1 list-disc space-y-1 pl-5 leading-6 text-slate-700">
+                          {guidance.precautions.map((precaution) => <li key={precaution}>{precaution}</li>)}
+                        </ul>
+                      </div>
+                    </div>
+                    <div className="mt-4 flex items-center justify-between gap-3">
+                      <ProductPrice product={product} className="font-semibold text-slate-900" showSavings />
+                      <Link
+                        href={`/shop/${product.slug}`}
+                        className="inline-flex items-center gap-1 rounded-full border border-[#eadfce] px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-[#fbf7f2]"
+                      >
+                        View product <ArrowRight size={14} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
+          ) : recommendations.length === 0 ? (
+            <p className="rounded-2xl border border-[#eadfce] bg-white px-5 py-4 text-sm leading-6 text-slate-600">
+              No in-stock catalogue products matched those details. Try another goal or add a product type, ingredient, or scent to your description.
+            </p>
           ) : null}
+          <p className="text-xs leading-5 text-slate-500">
+            Use guidance is general information, not medical advice. Always follow the product packaging. Ask a qualified healthcare professional about persistent skin concerns, severe reactions, pregnancy, or prescription treatments.
+          </p>
         </section>
       ) : null}
     </div>

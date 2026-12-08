@@ -96,6 +96,70 @@ export type BeautyRecommendation = {
   reasons: string[];
 };
 
+export type BeautyProductGuidance = {
+  frequency: string;
+  directions: string | null;
+  precautions: string[];
+};
+
+export function getBeautyProductGuidance(product: Product, skinType = ""): BeautyProductGuidance {
+  const productDetails = normalize([
+    product.name,
+    product.category,
+    product.subcategory,
+    product.productType,
+    product.description,
+    ...(product.ingredients ?? []),
+    ...(product.tags ?? []),
+  ].filter(Boolean).join(" "));
+  const directions = product.instructions?.trim() || null;
+  const has = (...terms: string[]) => terms.some((term) => productDetails.includes(normalize(term)));
+  const precautions = [
+    "Check the full package ingredient list for known sensitivities and patch-test a small area before regular use.",
+    "Stop use and rinse off if persistent irritation, swelling, or burning occurs; seek medical advice for a severe reaction.",
+  ];
+
+  if (product.category === "Baby Care") {
+    precautions.push("Use only as directed on the package. Ask a paediatrician before use on a baby with a rash, eczema, or known sensitivities.");
+  }
+  if (product.category === "Fragrances" || has("makeup", "mascara", "cosmetic", "makeup brush")) {
+    precautions.push("Avoid contact with eyes and broken or irritated skin.");
+  }
+
+  let frequency = "Follow the product package directions; the catalogue does not specify a use frequency.";
+  if (has("sunscreen", "sun screen", "spf")) {
+    frequency = "Use as directed on the package; reapply as directed during sun exposure, especially after swimming, sweating, or towelling.";
+    precautions.push("Do not rely on this product's catalogue description as a substitute for its labelled sun-protection directions.");
+  } else if (has("retinol", "retinal", "retinoid", "tretinoin")) {
+    frequency = "If the package allows, start on 1–2 evenings per week and increase only as directed and tolerated.";
+    precautions.push("If pregnant, trying to become pregnant, breastfeeding, or using prescription skin treatments, ask a healthcare professional before use.");
+  } else if (has("bha", "aha", "salicylic acid", "glycolic acid", "lactic acid", "mandelic acid", "exfoliating", "exfoliant")) {
+    frequency = "If the package allows, start once weekly in the evening; increase only as directed and if well tolerated.";
+    precautions.push("Avoid using in the same routine with other exfoliating acids or retinoids unless a healthcare professional advises it; use sun protection during the day.");
+  } else if (product.category === "Face Care" && has("cleanser", "face wash")) {
+    frequency = "A general starting point is once daily; use up to twice daily only if the package allows and your skin tolerates it.";
+  } else if (product.category === "Face Care" && has("moisturizer", "moisturiser", "cream")) {
+    frequency = "A general starting point is once or twice daily as needed, unless the package gives different directions.";
+  } else if (product.category === "Face Care" && has("serum", "ampoule", "essence")) {
+    frequency = "A general starting point is once daily, unless the package gives different directions; introduce one new product at a time.";
+  } else if (product.category === "Hair Care" || product.category === "Men's Grooming") {
+    frequency = "Follow the product package directions; use only as often as directed.";
+  }
+
+  if (directions && /\b(?:once|twice|daily|weekly|every|as needed|whenever|morning|evening|night)\b/i.test(directions)) {
+    frequency = "Follow the schedule in the catalogue directions above and confirm it against the product package.";
+  }
+
+  if (skinType === "Sensitive") {
+    precautions.push("Since sensitive skin was selected, introduce this product on its own and stop if it causes discomfort.");
+  }
+  if (!directions) {
+    precautions.push("No product-specific directions are listed in the catalogue; check the manufacturer's package before use.");
+  }
+
+  return { frequency, directions, precautions };
+}
+
 export function recommendBeautyProducts(description: string, products: Product[], limit = 6): BeautyRecommendation[] {
   const query = normalize(description);
   if (!query) return [];
