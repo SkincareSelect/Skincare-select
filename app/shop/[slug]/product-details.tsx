@@ -37,6 +37,15 @@ export function ProductDetails({
 
   return (
     <div className="space-y-8">
+      <nav aria-label="Breadcrumb">
+        <ol className="flex flex-wrap items-center gap-2 text-xs text-[#777168]">
+          <li><Link href="/" className="underline underline-offset-4">Zhurie &amp; Co</Link></li>
+          <li aria-hidden="true">/</li>
+          <li><Link href="/shop" className="underline underline-offset-4">Shop</Link></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="text-[#424242]">{product.name}</li>
+        </ol>
+      </nav>
       <div className="border-b border-[#e8e2d8] pb-6">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div>

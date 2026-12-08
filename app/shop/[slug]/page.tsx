@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { fetchProductsFromSupabase } from "@/app/lib/supabase/data-server";
 import { ProductDetails } from "./product-details";
 import { getProductPrice } from "@/app/lib/price-cut";
+import { getProductPhoto } from "@/app/lib/product-image";
+import { SITE_URL, createPageMetadata, serializeJsonLd } from "@/app/lib/seo";
 
 const getCatalogue = cache(fetchProductsFromSupabase);
 
@@ -28,23 +30,23 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   }
 
   const description = product.shortDescription || product.description;
-  const image = product.image.startsWith("http") || product.image.startsWith("/")
-    ? product.image
-    : undefined;
+  const image = getProductPhoto(product) ?? undefined;
+  const title = `${product.name} | Zhurie & Co`;
+  const pageMetadata = createPageMetadata(
+    title,
+    description,
+    `/shop/${encodeURIComponent(product.slug)}`,
+  );
 
   return {
-    title: `${product.name} | Zhurie & Co`,
-    description,
-    alternates: { canonical: `/shop/${encodeURIComponent(product.slug)}` },
+    ...pageMetadata,
     openGraph: {
-      type: "website",
-      title: `${product.name} | Zhurie & Co`,
-      description,
+      ...pageMetadata.openGraph,
       images: image ? [{ url: image, alt: product.name }] : undefined,
     },
     twitter: {
       card: image ? "summary_large_image" : "summary",
-      title: `${product.name} | Zhurie & Co`,
+      title,
       description,
       images: image ? [image] : undefined,
     },
@@ -63,12 +65,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
   if (!product) notFound();
 
-  const productUrl = `https://zhurieandco.shop/shop/${encodeURIComponent(product.slug)}`;
-  const image = product.image.startsWith("http")
-    ? product.image
-    : product.image.startsWith("/")
-      ? `https://zhurieandco.shop${product.image}`
-      : undefined;
+  const productUrl = new URL(
+    `/shop/${encodeURIComponent(product.slug)}`,
+    SITE_URL,
+  ).toString();
+  const productPhoto = getProductPhoto(product);
+  const image = productPhoto ? new URL(productPhoto, `${SITE_URL}/`).toString() : undefined;
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -86,16 +88,43 @@ export default async function ProductPage({ params }: ProductPageProps) {
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
+      seller: { "@id": `${SITE_URL}/#store` },
     },
+  };
+  const breadcrumbData = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Zhurie & Co",
+        item: `${SITE_URL}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Shop",
+        item: `${SITE_URL}/shop`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: product.name,
+        item: productUrl,
+      },
+    ],
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbData) }}
       />
       <ProductDetails product={product} catalogue={catalogue} />
     </>

@@ -1,3 +1,11 @@
+import { createPageMetadata } from "@/app/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Returns & Refunds | Zhurie & Co",
+  "Read the returns and refund information for orders placed with Zhurie & Co in Zambia.",
+  "/returns",
+);
+
 export default function ReturnsPage() {
   return (
     <div className="space-y-6 rounded-[2rem] border border-[#eadfce] bg-white p-8 shadow-sm">

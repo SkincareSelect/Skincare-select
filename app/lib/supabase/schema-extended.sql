@@ -107,12 +107,12 @@ create table if not exists public.store_settings (
   campaign_eyebrow text not null default 'Featured campaign',
   campaign_type text not null default 'Promotion',
   campaign_active boolean not null default true,
-  campaign_title text not null default 'Soft glow essentials',
-  campaign_description text not null default 'Cleanser, serum and body care picks designed to keep your routine simple, elegant and effective.',
+  campaign_title text not null default 'Thoughtful finds for modern living',
+  campaign_description text not null default 'Explore a considered selection of fashion, fragrances, beauty, accessories, home and everyday essentials from Zhurie & Co.',
   campaign_visual text not null default '✨',
   campaign_image_url text not null default '',
   campaign_footer text not null default 'New customer savings available',
-  campaign_offer text not null default 'From K185',
+  campaign_offer text not null default 'Explore the collection',
   social_links jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now()
 );

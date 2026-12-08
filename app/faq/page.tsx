@@ -1,3 +1,11 @@
+import { createPageMetadata } from "@/app/lib/seo";
+
+export const metadata = createPageMetadata(
+  "FAQs | Orders, Payments & Delivery | Zhurie & Co",
+  "Find answers about ordering from Zhurie & Co, payment options and delivery across Zambia.",
+  "/faq",
+);
+
 export default function FaqPage() {
   const faqs = [
     ["How do I place an order?", "Browse the shop, add items to cart and complete checkout as a guest or signed-in customer."],

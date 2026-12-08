@@ -1,3 +1,11 @@
+import { createPageMetadata } from "@/app/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Privacy Policy | Zhurie & Co",
+  "Learn how Zhurie & Co handles customer information for orders, accounts and support.",
+  "/privacy",
+);
+
 export default function PrivacyPage() {
   return (
     <div className="space-y-6 rounded-[2rem] border border-[#eadfce] bg-white p-8 shadow-sm">

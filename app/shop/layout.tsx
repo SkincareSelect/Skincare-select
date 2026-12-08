@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { createPageMetadata } from "@/app/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Shop | Zhurie & Co",
-  description:
-    "Explore carefully selected pieces for modern living, from personal care and fragrance to apparel and footwear.",
-  alternates: { canonical: "/shop" },
-};
+export const metadata: Metadata = createPageMetadata(
+  "Shop Lifestyle Essentials in Zambia | Zhurie & Co",
+  "Explore Zhurie & Co's considered lifestyle collection in Zambia, including fashion, fragrances, beauty, accessories, home and everyday essentials.",
+  "/shop",
+);
 
 export default function ShopLayout({ children }: { children: React.ReactNode }) {
   return children;

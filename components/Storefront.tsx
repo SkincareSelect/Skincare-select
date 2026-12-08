@@ -79,14 +79,14 @@ export default function Storefront({ initialProducts, settings }:{
     <main>
       <section className="hero">
   <div className="hero-copy">
-    <p className="eyebrow">PREMIUM BEAUTY FOR EVERYONE</p>
+    <p className="eyebrow">ZHURIE &amp; CO · A LIFE, WELL CURATED.</p>
     <h1>
       Glow with confidence.
       <br />
       <em>Selected for you.</em>
     </h1>
     <p>
-      Quality skincare, haircare and grooming products for women and men,
+      A considered collection of fashion, fragrance, beauty, accessories and everyday essentials for modern living,
       delivered across Zambia.
     </p>
     <div>
@@ -139,12 +139,12 @@ export default function Storefront({ initialProducts, settings }:{
       </section>
 
       <section className="section container" id="about">
-        <p className="eyebrow">OUR PROMISE</p><h2 className="section-title">Simple, honest and inclusive beauty.</h2>
+        <p className="eyebrow">OUR PROMISE</p><h2 className="section-title">A life, well curated.</h2>
       </section>
     </main>
 
     <footer className="footer"><div className="container footer-grid">
-      <div><div className="brand"><span className="brandmark" style={{fontFamily:"Georgia,serif",fontStyle:"italic"}}>Z<span style={{fontStyle:"normal",marginLeft:-2}}>C</span></span><span>Zhurie &amp; Co</span></div><p>Beauty and grooming essentials for everyone.</p></div>
+      <div><div className="brand"><span className="brandmark" style={{fontFamily:"Georgia,serif",fontStyle:"italic"}}>Z<span style={{fontStyle:"normal",marginLeft:-2}}>C</span></span><span>Zhurie &amp; Co</span></div><p>A considered collection for modern living.</p></div>
       <div><b>Customer care</b><p>WhatsApp: {store.whatsapp}</p></div>
       <div><b>Payments</b><p>Airtel Money<br/>Zamtel Kwacha</p></div>
     </div></footer>

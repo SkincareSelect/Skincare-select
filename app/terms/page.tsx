@@ -1,3 +1,11 @@
+import { createPageMetadata } from "@/app/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Terms & Conditions | Zhurie & Co",
+  "Review the terms for ordering, payment, delivery and account access at Zhurie & Co.",
+  "/terms",
+);
+
 export default function TermsPage() {
   return (
     <div className="space-y-6 rounded-[2rem] border border-[#eadfce] bg-white p-8 shadow-sm">

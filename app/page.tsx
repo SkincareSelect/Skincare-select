@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { categories } from "@/app/lib/store-data";
@@ -11,10 +10,9 @@ import { ProductPrice } from "@/app/components/product-price";
 import { FeaturedCampaign } from "@/app/components/featured-campaign";
 import { SectionLink } from "@/app/components/section-link";
 import { NewsletterSignup } from "@/app/components/newsletter-signup";
+import { HOME_DESCRIPTION, HOME_TITLE, createPageMetadata } from "@/app/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata = createPageMetadata(HOME_TITLE, HOME_DESCRIPTION, "/");
 
 export default async function HomePage() {
   const { products: catalogue, error: catalogueError } = await fetchProductsFromSupabase();
@@ -59,15 +57,15 @@ export default async function HomePage() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#111111]/80 via-[#111111]/48 to-[#111111]/5" />
         <div className="max-w-3xl px-6 py-14 text-white sm:px-12 sm:py-20 lg:px-16 lg:py-24">
           <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-white/80 sm:text-xs">
-            Zhurie &amp; Co · Beauty curated by you
+            ZHURIE &amp; CO · LIFESTYLE RETAIL IN ZAMBIA
           </p>
           <h1 className="mt-6 max-w-2xl text-5xl leading-[1.05] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
-            The Art of
+            A Life,
             <br />
-            <em className="font-normal">Living Well.</em>
+            <em className="font-normal">Well Curated.</em>
           </h1>
           <p className="mt-6 max-w-lg text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
-            Thoughtfully selected. Beautifully presented. Made for modern living.
+            A Zambian lifestyle retail brand bringing together fashion, fragrances, beauty, accessories, home and everyday essentials for modern living.
           </p>
           <Link
             href="/shop"
@@ -107,7 +105,7 @@ export default async function HomePage() {
             >
               <Image
                 src={category.image}
-                alt=""
+                alt={`A considered selection from Zhurie & Co's ${category.label} collection`}
                 fill
                 unoptimized
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 50vw"
@@ -221,7 +219,7 @@ export default async function HomePage() {
             At Zhurie &amp; Co, we believe that the art of living well lies in the details.
           </p>
           <p>
-            We are a lifestyle brand inspired by elegance, individuality and the beauty of thoughtful choices. Our collections bring together carefully selected pieces that complement modern living, offering a considered balance of style, quality and everyday sophistication.
+            We are a Zambian premium lifestyle retail brand, bringing together a considered collection of fashion, fragrances, beauty, accessories, home and everyday essentials. At Zhurie &amp; Co, thoughtful selection and a welcoming online experience make it easier to find pieces for modern living.
           </p>
           <p>We believe that the things we choose should reflect who we are and how we wish to live.</p>
           <p className="font-serif text-xl leading-8 text-[#111111] sm:text-2xl sm:leading-9">

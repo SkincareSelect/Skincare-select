@@ -6,6 +6,13 @@ import "leaflet/dist/leaflet.css";
 import { AuthProvider } from "@/app/components/auth-provider";
 import { CartProvider } from "@/app/components/cart-provider";
 import { SiteShell } from "@/app/components/site-shell";
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  ORGANIZATION_JSON_LD,
+  SITE_URL,
+  serializeJsonLd,
+} from "@/app/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,10 +25,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zhurieandco.shop"),
-  title: "Zhurie & Co | A Life, Well Curated",
-  description:
-    "A lifestyle brand inspired by elegance, individuality and the beauty of thoughtful choices.",
+  metadataBase: new URL(SITE_URL),
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   icons: {
     icon: [
       { url: "/zhurie-co-avatar.png", type: "image/png", sizes: "512x512" },
@@ -33,18 +39,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Zhurie & Co",
-    title: "Zhurie & Co | A Life, Well Curated",
-    description:
-      "A lifestyle brand inspired by elegance, individuality and the beauty of thoughtful choices.",
-    images: [{ url: "/zhurie-co-avatar.png", width: 512, height: 512, alt: "Zhurie & Co logo" }],
-    url: "https://zhurieandco.shop/",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: `${SITE_URL}/`,
     locale: "en_ZM",
+    images: [{ url: "/zhurie-co-avatar.png", width: 512, height: 512, alt: "Zhurie & Co logo" }],
   },
   twitter: {
     card: "summary",
-    title: "Zhurie & Co | A Life, Well Curated",
-    description:
-      "A lifestyle brand inspired by elegance, individuality and the beauty of thoughtful choices.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: ["/zhurie-co-avatar.png"],
   },
 };
@@ -60,6 +64,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(ORGANIZATION_JSON_LD) }}
+        />
         <AuthProvider>
           <CartProvider>
             <SiteShell>{children}</SiteShell>

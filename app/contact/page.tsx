@@ -1,4 +1,11 @@
 import { getSettings } from "@/app/lib/store-data";
+import { createPageMetadata } from "@/app/lib/seo";
+
+export const metadata = createPageMetadata(
+  "Contact Zhurie & Co | Customer Care in Zambia",
+  "Contact Zhurie & Co in Zambia for customer care, WhatsApp support, payment information and store hours.",
+  "/contact",
+);
 
 export default function ContactPage() {
   const settings = getSettings();
@@ -9,7 +16,7 @@ export default function ContactPage() {
       <h1 className="text-3xl font-semibold text-slate-900">Get in touch</h1>
       <div className="grid gap-3 text-slate-600">
         <p>Customer care: {settings.phoneNumber}</p>
-        <p>Beauty consultant (WhatsApp): {settings.whatsappNumber}</p>
+        <p>Customer care (WhatsApp): {settings.whatsappNumber}</p>
         <p>Zamtel Money: {settings.zamtelNumber}</p>
         <p>Airtel Money: {settings.airtelNumber}</p>
         <p>
