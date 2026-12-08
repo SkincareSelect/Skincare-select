@@ -1477,9 +1477,9 @@ export const initialSettings: StoreSettings = {
   campaignFooter: "New customer savings available",
   campaignOffer: "From K185",
   socialLinks: {
-    instagram: "https://instagram.com/skincareselect",
-    facebook: "https://facebook.com/skincareselect",
-    tiktok: "https://tiktok.com/@skincareselect",
+    instagram: "https://www.instagram.com/zhurieandco.shop?bqrl=MXZlMGxyampyaGNpYg==",
+    facebook: "https://www.facebook.com/share/1E3RQz4dUc/",
+    tiktok: "https://www.tiktok.com/@zhurieandco?_r=1&_t=ZS-9C1ZMb0OWXM",
   },
 };
 

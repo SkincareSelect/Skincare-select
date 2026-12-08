@@ -15,6 +15,32 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current">
+      <path d="M13.5 22v-8h2.7l.4-3.1h-3.1V9c0-.9.3-1.5 1.6-1.5h1.7V4.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.9H7.4V15h2.7v7h3.4Z" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-none stroke-current" strokeWidth="1.8">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.4" cy="6.7" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function TikTokIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current">
+      <path d="M16.7 5.1c-.8-.5-1.4-1.3-1.6-2.3h-3v13.1a2.8 2.8 0 1 1-2.4-2.8V10A5.9 5.9 0 1 0 15.2 16V9.1a8.3 8.3 0 0 0 4.8 1.5V7.5a5.2 5.2 0 0 1-3.3-2.4Z" />
+    </svg>
+  );
+}
+
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { user } = useAuth();
@@ -262,16 +288,35 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <p className="mt-5 max-w-sm leading-7">
               A lifestyle brand inspired by elegance, individuality and the beauty of thoughtful choices.
             </p>
-            <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs">
-              {[
-                ["Instagram", store.socialLinks.instagram],
-                ["Facebook", store.socialLinks.facebook],
-                ["TikTok", store.socialLinks.tiktok],
-              ].filter(([, href]) => Boolean(href)).map(([label, href]) => (
-                <a key={label} href={href} target="_blank" rel="noreferrer" className="transition hover:text-white">
-                  {label}
-                </a>
-              ))}
+            <p className="mt-5 text-xs font-medium uppercase tracking-[0.18em] text-white">Follow us</p>
+            <div className="mt-3 flex items-center gap-3">
+              <a
+                href="https://www.facebook.com/share/1E3RQz4dUc/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Zhurie & Co on Facebook"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white/75 transition hover:border-white hover:text-white"
+              >
+                <FacebookIcon />
+              </a>
+              <a
+                href="https://www.tiktok.com/@zhurieandco?_r=1&_t=ZS-9C1ZMb0OWXM"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Zhurie & Co on TikTok"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white/75 transition hover:border-white hover:text-white"
+              >
+                <TikTokIcon />
+              </a>
+              <a
+                href="https://www.instagram.com/zhurieandco.shop?bqrl=MXZlMGxyampyaGNpYg=="
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Zhurie & Co on Instagram"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white/75 transition hover:border-white hover:text-white"
+              >
+                <InstagramIcon />
+              </a>
             </div>
           </div>
           <div>
